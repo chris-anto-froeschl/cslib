@@ -18,7 +18,7 @@ behavior under `t ↦ -t`.
 
 ## Main Results
 
-* `x`, `y`: the curve coordinates of [bernstein2013a], Section 3.2, Theorem 1.
+* `x`, `y`: the curve coordinates of [Bernstein2013a], Section 3.2, Theorem 1.
 * `x_ne_zero`, `y_add_one_ne_zero`: nonvanishing facts needed for Definition 2's map `ϕ`.
 * `map_fulfills_auxiliary_equation`: the auxiliary coordinates satisfy `Y² = X⁵ + (r² - 2)X³ + X`.
 * `curve_equation`: `x² + y² = 1 + dx²y²`, the first conclusion of Theorem 1.
@@ -26,7 +26,7 @@ behavior under `t ↦ -t`.
 
 ## References
 
-See [bernstein2013a], Section 3.2, Theorem 1.
+See [Bernstein2013a], Section 3.2, Theorem 1.
 -/
 
 @[expose] public section
@@ -225,7 +225,7 @@ lemma curve_equation [IsNonzeroParam M.s] [IsRegularParam M.s] [IsCardThreeModFo
   have h_c_sub_one_sq_mul_s_sq_eq : (M.c - 1) ^ 2 * M.s ^ 2 = 2 * (M.r - 2) :=
     calc
       (M.c - 1) ^ 2 * M.s ^ 2 = (M.c - 1) ^ 2 * (2 / M.c) := by
-        rw [← s_pow_two_eq_two_div_c M.toParamData]
+        rw [← s_sq_eq_two_div_c M.toParamData]
       _ = 2 * (M.r - 2) := by
         rw [sub_pow_two, mul_one, one_pow 2, add_mul, sub_mul]
         rw [← mul_div_assoc, one_mul, mul_comm, pow_two, ← mul_assoc]
@@ -296,7 +296,7 @@ lemma curve_equation [IsNonzeroParam M.s] [IsRegularParam M.s] [IsCardThreeModFo
       rw [← mul_one 1, ← pow_two, ← div_pow _ _ 2] at h_one_sub_d_mul_x_sq_eq_zero
       rw [← h_one_sub_d_mul_x_sq_eq_zero, pow_two]
       exact IsSquare.mul_self _
-    have hd_not_isSquare : ¬IsSquare M.d := d_nonsquare M.toParamData
+    have hd_not_isSquare : ¬IsSquare M.d := not_isSquare_d M.toParamData
     contradiction
   have h_Y_sq_mul_one_sub_d_mul_x_sq_ne_zero : M.Y ^ 2 * (1 - M.d * M.x ^ 2) ≠ 0 := by
     apply mul_ne_zero

@@ -5,6 +5,7 @@ Authors: Chris Anto Fröschl
 -/
 module
 
+public import Cslib.Crypto.Systems.Elligator.LegendreSymbol
 public import Cslib.Crypto.Systems.Elligator.Elligator1.CurveParameters
 
 /-!
@@ -15,14 +16,14 @@ the Edwards curve coordinates `x`, `y`, together with their nonvanishing facts.
 
 ## Main Results
 
-* `u`, `v`, `X`, `Y`: the auxiliary quantities of [bernstein2013a], Section 3.2, Theorem 1.
+* `u`, `v`, `X`, `Y`: the auxiliary quantities of [Bernstein2013a], Section 3.2, Theorem 1.
 * `u_ne_zero`, `v_ne_zero`, `X_ne_zero`, `Y_ne_zero`: nonvanishing, needed for the later
   coordinates `x`, `y` to be well-defined.
 * `v_factored`: `v` factors as `u(u² + c²)(u² + 1/c²)`, the key step in `v_ne_zero`.
 
 ## References
 
-See [bernstein2013a], Section 3.2, Theorem 1.
+See [Bernstein2013a], Section 3.2, Theorem 1.
 -/
 
 @[expose] public section
@@ -85,7 +86,7 @@ lemma v_factored [IsNonzeroParam M.s] [IsCardThreeModFour F] :
     M.v = M.u * (M.u ^ 2 + M.c ^ 2) * (M.u ^ 2 + 1 / M.c ^ 2) := by
   change M.u ^ 5 + (M.r ^ 2 - 2) * M.u ^ 3 + M.u
       = M.u * (M.u ^ 2 + M.c ^ 2) * (M.u ^ 2 + 1 / M.c ^ 2)
-  rw [r_sq_sub_two_eq_c_sq_add_inv_c_sq M.toParamData]
+  rw [r_sq_sub_two_eq_c_sq_add_one_div_c_sq M.toParamData]
   ring_nf
   rw [inv_pow, mul_assoc, mul_inv_cancel₀ (pow_ne_zero 2 (c_ne_zero M.toParamData))]
   ring

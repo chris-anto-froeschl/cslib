@@ -16,7 +16,7 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 # Hypotheses on the base field
 
 Elligator works over a finite field `F` with `q` elements. The paper [Bernstein2013a] assumes
-`q` to be a prime power; in Lean this needs no hypothesis, since the cardinality of a finite field
+`q` to be a prime power. In Lean this needs no hypothesis, since the cardinality of a finite field
 is always a prime power (`FiniteField.isPrimePow_card`). Conversely every prime power is the
 cardinality of some finite field (`exists_field_card_eq_iff_isPrimePow`), so the results stated
 for a finite field `F` cover exactly the prime powers `q` of the paper.
@@ -59,7 +59,7 @@ class IsCardOneModFour (F : Type*) [Fintype F] : Prop where
 /-- The base field has odd cardinality, i.e. odd characteristic.
 
 This is the standing hypothesis of [Bernstein2013a], Section 5: Elligator 2 works over every
-finite field of odd characteristic, and in particular does not require `q % 4 = 3`. -/
+finite field of odd characteristic and does not require `q % 4 = 3`. -/
 class IsOddCard (F : Type*) [Fintype F] : Prop where
   /-- The cardinality of `F` is odd. -/
   card_odd : Fintype.card F % 2 = 1
@@ -75,12 +75,12 @@ export IsOddCard (card_odd)
 export IsPrimeCard (card_prime)
 
 /-- A field with `q ≡ 3 (mod 4)` has odd cardinality. -/
-instance (priority := 100) IsCardThreeModFour.toIsOddCard
+instance IsCardThreeModFour.toIsOddCard
     (F : Type*) [Fintype F] [IsCardThreeModFour F] : IsOddCard F :=
   ⟨by have := card_mod_four (F := F); omega⟩
 
 /-- A field with `q ≡ 1 (mod 4)` has odd cardinality. -/
-instance (priority := 100) IsCardOneModFour.toIsOddCard
+instance IsCardOneModFour.toIsOddCard
     (F : Type*) [Fintype F] [IsCardOneModFour F] : IsOddCard F :=
   ⟨by have := card_mod_four_eq_one (F := F); omega⟩
 

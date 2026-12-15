@@ -22,10 +22,10 @@ standing hypotheses:
 
 This file provides two independent mechanisms for getting rid of this repetition:
 
-1. *the variables are bundled* into a small inheritance hierarchy of `structure`s carrying data
-   only (`ParamData`, `InputData`, `MapData`, `PointData`), which is what makes dot notation such
-   as `M.u`, `M.v`, `M.X` available;
-2. *the hypotheses are unbundled* into one `class` per hypothesis (`IsNonzeroParam`,
+1. The variables are bundled into a small inheritance hierarchy of `structure`s carrying data
+   only (`ParamData`, `InputData`, `MapData`, `PointData`). This is what makes dot notation such
+   as `M.u`, `M.v`, `M.X` available.
+2. The hypotheses are unbundled into one `class` per hypothesis (`IsNonzeroParam`,
    `IsRegularParam`, and the conditions on `q` such as `IsCardThreeModFour` from
    `Cslib.Crypto.Systems.Elligator.FiniteFieldBasic`), which a statement lists individually and
    which are found by instance resolution instead of being passed by hand.

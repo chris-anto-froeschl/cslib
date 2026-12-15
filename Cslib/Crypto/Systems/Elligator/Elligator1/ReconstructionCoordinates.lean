@@ -18,7 +18,7 @@ Together with the base-case (`t = ±1`) values of each and the `X ↔ X̄` relat
 
 ## Main Results
 
-* `η`, `Xbar`, `z`, `ubar`, `tbar`: the reconstruction quantities of [bernstein2013a],
+* `η`, `Xbar`, `z`, `ubar`, `tbar`: the reconstruction quantities of [Bernstein2013a],
   Section 3.3, Theorem 3.
 * `X_quadratic_eq_of_y`, `X_quadratic_eq_of_η`, `X_add_inv_X_eq_neg_two_mul_one_add_η_mul_r`:
   relate `η` back to the forward-map quantities `X`, `y`.
@@ -29,7 +29,7 @@ Together with the base-case (`t = ±1`) values of each and the `X ↔ X̄` relat
 
 ## References
 
-See [bernstein2013a], Section 3.3, Theorem 3.
+See [Bernstein2013a], Section 3.3, Theorem 3.
 -/
 
 @[expose] public section

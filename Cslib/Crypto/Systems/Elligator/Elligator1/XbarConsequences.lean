@@ -183,7 +183,7 @@ lemma one_sub_d_mul_y_pow_two_ne_zero [IsRegularParam Q.s] [IsCardThreeModFour F
     1 - Q.d * Q.y ^ 2 ≠ 0 := by
   intro h
   have hd_ne_zero : Q.d ≠ 0 := d_ne_zero Q.toParamData
-  apply one_div_d_nonsquare Q.toParamData
+  apply not_isSquare_one_div_d Q.toParamData
   refine ⟨Q.y, ?_⟩
   rw [div_eq_iff hd_ne_zero]
   linear_combination h
