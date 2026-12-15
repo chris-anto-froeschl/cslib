@@ -14,6 +14,8 @@ import CslibTests.Complexity.Combinators
 import CslibTests.Congruence
 import CslibTests.DFA
 import CslibTests.DiffieHellman
+import CslibTests.Elligator1Example
+import CslibTests.Elligator2Example
 import CslibTests.Encoding
 import CslibTests.FreeMonad
 import CslibTests.GrindLint
