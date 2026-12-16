@@ -21,9 +21,9 @@ is always a prime power (`FiniteField.isPrimePow_card`). Conversely every prime 
 cardinality of some finite field (`exists_field_card_eq_iff_isPrimePow`), so the results stated
 for a finite field `F` cover exactly the prime powers `q` of the paper.
 
-The conditions on `q` that the paper does impose are classes, found by instance resolution:
-`IsOddCard` (Elligator 2), `IsCardThreeModFour` (Elligator 1), `IsCardOneModFour` and
-`IsPrimeCard` (the string encodings).
+The conditions on `q` are classes, found by instance resolution: `IsCardThreeModFour` for
+`q ≡ 3 (mod 4)`, `IsCardOneModFour` for `q ≡ 1 (mod 4)`, `IsPrimeCard` for prime `q`, and the
+weaker `IsOddCard`, which the first two imply and which is all that facts such as `2 ≠ 0` need.
 
 ## Main results
 
@@ -32,7 +32,7 @@ The conditions on `q` that the paper does impose are classes, found by instance 
 * `ringChar_ne_two`: a finite field of odd cardinality does not have characteristic `2`.
 * `NeZero (2 : F)` and `NeZero (4 : F)` for odd `q`, so Mathlib's `two_ne_zero` and
   `four_ne_zero` apply.
-* `not_isSquare_neg_one`: `-1` is not a square when `q % 4 = 3`.
+* `not_isSquare_neg_one`: `-1` is not a square when `q ≡ 3 (mod 4)`.
 
 ## References
 
@@ -58,8 +58,8 @@ class IsCardOneModFour (F : Type*) [Fintype F] : Prop where
 
 /-- The base field has odd cardinality, i.e. odd characteristic.
 
-This is the standing hypothesis of [Bernstein2013a], Section 5: Elligator 2 works over every
-finite field of odd characteristic and does not require `q % 4 = 3`. -/
+This is weaker than `IsCardThreeModFour` and `IsCardOneModFour` and is all that facts such as
+`2 ≠ 0` need. -/
 class IsOddCard (F : Type*) [Fintype F] : Prop where
   /-- The cardinality of `F` is odd. -/
   card_odd : Fintype.card F % 2 = 1
